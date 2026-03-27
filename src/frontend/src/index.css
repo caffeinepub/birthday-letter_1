@@ -1,0 +1,227 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* Birthday palette — OKLCH L C H */
+    --background: 0.95 0.015 60;
+    --foreground: 0.22 0 0;
+    --card: 0.97 0.01 75;
+    --card-foreground: 0.22 0 0;
+    --popover: 0.97 0.01 75;
+    --popover-foreground: 0.22 0 0;
+    --primary: 0.75 0.07 10;
+    --primary-foreground: 0.97 0.01 75;
+    --secondary: 0.88 0.04 10;
+    --secondary-foreground: 0.22 0 0;
+    --muted: 0.92 0.02 40;
+    --muted-foreground: 0.55 0.02 20;
+    --accent: 0.72 0.09 70;
+    --accent-foreground: 0.22 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.82 0.03 60;
+    --input: 0.82 0.03 60;
+    --ring: 0.75 0.07 10;
+    --chart-1: 0.75 0.07 10;
+    --chart-2: 0.72 0.09 70;
+    --chart-3: 0.88 0.04 10;
+    --chart-4: 0.89 0.04 40;
+    --chart-5: 0.82 0.03 60;
+    --sidebar: 0.97 0.01 75;
+    --sidebar-foreground: 0.22 0 0;
+    --sidebar-primary: 0.75 0.07 10;
+    --sidebar-primary-foreground: 0.97 0.01 75;
+    --sidebar-accent: 0.88 0.04 10;
+    --sidebar-accent-foreground: 0.22 0 0;
+    --sidebar-border: 0.82 0.03 60;
+    --sidebar-ring: 0.75 0.07 10;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Lora", Georgia, serif;
+    background: radial-gradient(
+      ellipse 80% 60% at 50% 30%,
+      #fdf6ee 0%,
+      #fbe8df 30%,
+      #f3d0d7 70%,
+      #e8b8c5 100%
+    );
+    min-height: 100vh;
+    color: #2b2b2b;
+  }
+}
+
+/* ── Custom Animations ────────────────────────────────────── */
+
+@keyframes envelope-flap-open {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-180deg);
+  }
+}
+
+@keyframes letter-slide-up {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120px);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes sparkle-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-8px) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+@keyframes candle-flicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1);
+  }
+  25% {
+    transform: scaleY(1.15) scaleX(0.9);
+  }
+  75% {
+    transform: scaleY(0.9) scaleX(1.1);
+  }
+}
+
+@keyframes wish-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-flap-open {
+  animation: envelope-flap-open 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: top center;
+}
+
+.animate-letter-slide-up {
+  animation: letter-slide-up 1s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-sparkle {
+  animation: sparkle-float 2.4s ease-in-out infinite;
+}
+
+.animate-candle-flicker {
+  animation: candle-flicker 0.8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-wish {
+  animation: wish-fade-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Letter paragraph stagger ─────────────────────────────── */
+.letter-para {
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s
+    cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(16px);
+}
+
+.letter-para.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Polaroid tape ────────────────────────────────────────── */
+.tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 20px;
+  background: rgba(212, 190, 165, 0.55);
+  border-radius: 3px;
+  z-index: 10;
+}
+
+/* ── Center glow overlay ──────────────────────────────────── */
+.page-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 50% 40% at 50% 35%,
+    rgba(255, 248, 240, 0.55) 0%,
+    transparent 70%
+  );
+}
+
+/* ── Envelope 3D perspective ──────────────────────────────── */
+.envelope-wrapper {
+  perspective: 800px;
+}
+
+.envelope-flap {
+  transform-style: preserve-3d;
+  transform-origin: top center;
+  backface-visibility: hidden;
+}
